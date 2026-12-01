@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Livre;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,28 +17,30 @@ class LivreRepository extends ServiceEntityRepository
         parent::__construct($registry, Livre::class);
     }
 
-//    /**
-//     * @return Livre[] Returns an array of Livre objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('l.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * Recherche de livres par titre, catégorie, auteur ou éditeur.
+     */
+    public function searchQueryBuilder(?string $q, ?int $categorie, ?int $auteur, ?int $editeur): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('l')
+            ->leftJoin('l.categorie', 'c')->addSelect('c')
+            ->leftJoin('l.editeur', 'e')->addSelect('e')
+            ->leftJoin('l.auteurs', 'a')->addSelect('a')
+            ->orderBy('l.titre', 'ASC');
 
-//    public function findOneBySomeField($value): ?Livre
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if ($q) {
+            $qb->andWhere('l.titre LIKE :q')->setParameter('q', '%' . $q . '%');
+        }
+        if ($categorie) {
+            $qb->andWhere('c.id = :categorie')->setParameter('categorie', $categorie);
+        }
+        if ($editeur) {
+            $qb->andWhere('e.id = :editeur')->setParameter('editeur', $editeur);
+        }
+        if ($auteur) {
+            $qb->andWhere('a.id = :auteur')->setParameter('auteur', $auteur);
+        }
+
+        return $qb;
+    }
 }

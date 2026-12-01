@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Agent{% endblock %}
+
+{% block body %}
+    <h1>Espace Agent Bibliothèque</h1>
+    <p>Bienvenue {{ app.user.prenom }} {{ app.user.nom }}.</p>
+    <p><a href="{{ path('app_logout') }}">Se déconnecter</a></p>
+{% endblock %}

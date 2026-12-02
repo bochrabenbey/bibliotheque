@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs{% endblock %}
+
+{% block body %}
+<h1>Utilisateurs</h1>
+<p><a href="{{ path('app_agent_dashboard') }}">Retour</a></p>
+
+<table border="1" cellpadding="6">
+    <thead><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Rôles</th></tr></thead>
+    <tbody>
+    {% for u in utilisateurs %}
+        <tr>
+            <td>{{ u.nom }}</td>
+            <td>{{ u.prenom }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.roles|join(', ') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

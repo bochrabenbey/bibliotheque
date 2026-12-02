@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunts{% endblock %}
+
+{% block body %}
+<h1>Emprunts et retours</h1>
+<p><a href="{{ path('app_agent_dashboard') }}">Retour</a> | <a href="{{ path('app_agent_non_retournes') }}">Non retournés</a></p>
+
+{% for type, messages in app.flashes %}
+    {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+{% endfor %}
+
+<table border="1" cellpadding="6">
+    <thead><tr><th>Livre</th><th>Étudiant</th><th>Emprunté le</th><th>Retour prévu</th><th>Retourné le</th></tr></thead>
+    <tbody>
+    {% for e in emprunts %}
+        <tr>
+            <td>{{ e.reservation.livre.titre }}</td>
+            <td>{{ e.reservation.utilisateur.prenom }} {{ e.reservation.utilisateur.nom }}</td>
+            <td>{{ e.dateEmprunt|date('d/m/Y') }}</td>
+            <td>{{ e.dateRetourPrevue|date('d/m/Y') }}</td>
+            <td>{{ e.dateRetourEffective ? e.dateRetourEffective|date('d/m/Y') : '—' }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">Aucun emprunt.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

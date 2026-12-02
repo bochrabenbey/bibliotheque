@@ -5,5 +5,15 @@
 {% block body %}
     <h1>Espace Agent Bibliothèque</h1>
     <p>Bienvenue {{ app.user.prenom }} {{ app.user.nom }}.</p>
+    <ul>
+        <li><a href="{{ path('app_categorie_index') }}">Catégories</a></li>
+        <li><a href="{{ path('app_editeur_index') }}">Éditeurs</a></li>
+        <li><a href="{{ path('app_auteur_index') }}">Auteurs</a></li>
+        <li><a href="{{ path('app_livre_index') }}">Livres</a></li>
+        <li><a href="{{ path('app_agent_reservations') }}">Réservations actives (enregistrer un emprunt)</a></li>
+        <li><a href="{{ path('app_agent_emprunts') }}">Emprunts et retours</a></li>
+        <li><a href="{{ path('app_agent_non_retournes') }}">Livres non retournés</a></li>
+        <li><a href="{{ path('app_agent_utilisateurs') }}">Utilisateurs</a></li>
+    </ul>
     <p><a href="{{ path('app_logout') }}">Se déconnecter</a></p>
 {% endblock %}

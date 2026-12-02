@@ -47,9 +47,26 @@ class Livre
     #[ORM\ManyToMany(targetEntity: Auteur::class, inversedBy: 'livres')]
     private Collection $auteurs;
 
+    /**
+     * @var Collection<int, PropositionCorrection>
+     */
+    #[ORM\OneToMany(targetEntity: PropositionCorrection::class, mappedBy: 'livre', orphanRemoval: true)]
+    private Collection $propositions;
+
+    #[ORM\ManyToOne(inversedBy: 'livres')]
+    private ?Editeur $editeur = null;
+
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'livre')]
+    private Collection $reservations;
+
     public function __construct()
     {
         $this->auteurs = new ArrayCollection();
+        $this->propositions = new ArrayCollection();
+        $this->reservations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -173,6 +190,77 @@ class Livre
     public function removeAuteur(Auteur $auteur): static
     {
         $this->auteurs->removeElement($auteur);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PropositionCorrection>
+     */
+    public function getPropositions(): Collection
+    {
+        return $this->propositions;
+    }
+
+    public function addProposition(PropositionCorrection $proposition): static
+    {
+        if (!$this->propositions->contains($proposition)) {
+            $this->propositions->add($proposition);
+            $proposition->setLivre($this);
+        }
+
+        return $this;
+    }
+
+    public function removeProposition(PropositionCorrection $proposition): static
+    {
+        if ($this->propositions->removeElement($proposition)) {
+            // set the owning side to null (unless already changed)
+            if ($proposition->getLivre() === $this) {
+                $proposition->setLivre(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getEditeur(): ?Editeur
+    {
+        return $this->editeur;
+    }
+
+    public function setEditeur(?Editeur $editeur): static
+    {
+        $this->editeur = $editeur;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
+    }
+
+    public function addReservation(Reservation $reservation): static
+    {
+        if (!$this->reservations->contains($reservation)) {
+            $this->reservations->add($reservation);
+            $reservation->setLivre($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReservation(Reservation $reservation): static
+    {
+        if ($this->reservations->removeElement($reservation)) {
+            if ($reservation->getLivre() === $this) {
+                $reservation->setLivre(null);
+            }
+        }
 
         return $this;
     }

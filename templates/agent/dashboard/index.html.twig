@@ -3,18 +3,36 @@
 {% block title %}Espace Agent{% endblock %}
 
 {% block body %}
-    <h1>Espace Agent Bibliothèque</h1>
-    <p>Bienvenue {{ app.user.prenom }} {{ app.user.nom }}.</p>
-    <ul>
-        <li><a href="{{ path('app_categorie_index') }}">Catégories</a></li>
-        <li><a href="{{ path('app_editeur_index') }}">Éditeurs</a></li>
-        <li><a href="{{ path('app_auteur_index') }}">Auteurs</a></li>
-        <li><a href="{{ path('app_livre_index') }}">Livres</a></li>
-        <li><a href="{{ path('app_agent_reservations') }}">Réservations actives (enregistrer un emprunt)</a></li>
-        <li><a href="{{ path('app_agent_emprunts') }}">Emprunts et retours</a></li>
-        <li><a href="{{ path('app_agent_non_retournes') }}">Livres non retournés</a></li>
-        <li><a href="{{ path('app_agent_utilisateurs') }}">Utilisateurs</a></li>
-        <li><a href="{{ path('app_agent_controle') }}">Contrôle des fiches (agent IA)</a></li>
-    </ul>
-    <p><a href="{{ path('app_logout') }}">Se déconnecter</a></p>
+<h1>Espace Agent Bibliothèque</h1>
+<p>Bienvenue {{ app.user.prenom }} {{ app.user.nom }}.</p>
+
+<h2>Vue d'ensemble</h2>
+<table border="1" cellpadding="6">
+    <tr><th>Livres au catalogue</th><td>{{ nbLivres }}</td></tr>
+    <tr><th>Réservations actives</th><td>{{ nbReservationsActives }}</td></tr>
+    <tr><th>Livres non retournés</th><td>{{ nbNonRetournes }}</td></tr>
+</table>
+
+<h2>Contrôle des fiches (agent IA)</h2>
+<table border="1" cellpadding="6">
+    <tr><th>Propositions en attente</th><td>{{ statuts.EN_ATTENTE }}</td></tr>
+    <tr><th>Validées</th><td>{{ statuts.VALIDEE }}</td></tr>
+    <tr><th>Rejetées</th><td>{{ statuts.REJETEE }}</td></tr>
+    <tr><th>Détectées par les règles</th><td>{{ sources.REGLE }}</td></tr>
+    <tr><th>Détectées par l'IA</th><td>{{ sources.IA }}</td></tr>
+</table>
+
+<h2>Menu</h2>
+<ul>
+    <li><a href="{{ path('app_categorie_index') }}">Catégories</a></li>
+    <li><a href="{{ path('app_editeur_index') }}">Éditeurs</a></li>
+    <li><a href="{{ path('app_auteur_index') }}">Auteurs</a></li>
+    <li><a href="{{ path('app_livre_index') }}">Livres</a></li>
+    <li><a href="{{ path('app_agent_reservations') }}">Réservations actives (enregistrer un emprunt)</a></li>
+    <li><a href="{{ path('app_agent_emprunts') }}">Emprunts et retours</a></li>
+    <li><a href="{{ path('app_agent_non_retournes') }}">Livres non retournés</a></li>
+    <li><a href="{{ path('app_agent_utilisateurs') }}">Utilisateurs</a></li>
+    <li><a href="{{ path('app_agent_controle') }}">Contrôle des fiches (agent IA)</a></li>
+</ul>
+<p><a href="{{ path('app_logout') }}">Se déconnecter</a></p>
 {% endblock %}

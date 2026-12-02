@@ -16,28 +16,15 @@ class PropositionCorrectionRepository extends ServiceEntityRepository
         parent::__construct($registry, PropositionCorrection::class);
     }
 
-//    /**
-//     * @return PropositionCorrection[] Returns an array of PropositionCorrection objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('p.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?PropositionCorrection
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    /**
+     * @return array<int, array{statut: string, source: string, total: int|string}>
+     */
+    public function compterParStatutEtSource(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->select('p.statut AS statut, p.source AS source, COUNT(p.id) AS total')
+            ->groupBy('p.statut, p.source')
+            ->getQuery()
+            ->getArrayResult();
+    }
 }

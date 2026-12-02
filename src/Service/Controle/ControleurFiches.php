@@ -11,6 +11,7 @@ class ControleurFiches
 {
     public function __construct(
         private FicheLivreVerificateur $verificateur,
+        private AnalyseurSemantique $analyseur,
         private PropositionCorrectionRepository $propositionRepository,
         private EntityManagerInterface $em,
     ) {
@@ -21,17 +22,42 @@ class ControleurFiches
      *
      * @return int nombre de propositions créées
      */
-    public function controler(Livre $livre): int
+    public function controler(Livre $livre, bool $avecIa = false): int
     {
-        $crees = 0;
+        $anomalies = [];
+        $champsDejaSignales = [];
 
-        foreach ($this->verificateur->verifier($livre) as $anomalie) {
-            $existe = $this->propositionRepository->findOneBy([
+        foreach ($this->verificateur->verifier($livre) as $a) {
+            $anomalies[] = ['REGLE', $a];
+            $champsDejaSignales[$a->champ] = true;
+        }
+
+        if ($avecIa) {
+            try {
+                foreach ($this->analyseur->analyser($livre) as $a) {
+                    // Une règle a déjà signalé ce champ : on évite le doublon
+                    if (isset($champsDejaSignales[$a->champ])) {
+                        continue;
+                    }
+                    $anomalies[] = ['IA', $a];
+                }
+            } catch (\Throwable) {
+                // Quota ou réseau : les contrôles par règles restent valides
+            }
+        }
+
+        $crees = 0;
+        foreach ($anomalies as [$source, $anomalie]) {
+                        $criteres = [
                 'livre' => $livre,
                 'champ' => $anomalie->champ,
-                'motif' => $anomalie->motif,
+                'source' => $source,
                 'statut' => 'EN_ATTENTE',
-            ]);
+            ];
+            if ($source === 'REGLE') {
+                $criteres['motif'] = $anomalie->motif;
+            }
+            $existe = $this->propositionRepository->findOneBy($criteres);
             if ($existe) {
                 continue;
             }
@@ -42,7 +68,7 @@ class ControleurFiches
             $p->setAncienneValeur($anomalie->valeurActuelle);
             $p->setValeurProposee($anomalie->valeurProposee);
             $p->setMotif($anomalie->motif);
-            $p->setSource('REGLE');
+            $p->setSource($source);
             $p->setStatut('EN_ATTENTE');
             $p->setDateCreation(new \DateTimeImmutable());
             $this->em->persist($p);

@@ -31,9 +31,10 @@ final class ControleFichesController extends AbstractController
             return $this->redirectToRoute('app_agent_controle');
         }
 
+                $avecIa = $request->getPayload()->getBoolean('avec_ia');
         $total = 0;
         foreach ($livres->findAll() as $livre) {
-            $total += $controleur->controler($livre);
+            $total += $controleur->controler($livre, $avecIa);
         }
 
         $this->addFlash('success', $total . ' nouvelle(s) proposition(s) créée(s).');

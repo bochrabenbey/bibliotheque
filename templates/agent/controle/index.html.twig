@@ -12,12 +12,24 @@
 
 <form method="post" action="{{ path('app_agent_controle_lancer') }}">
     <input type="hidden" name="_token" value="{{ csrf_token('controle_lancer') }}">
+    <label>
+        <input type="checkbox" name="avec_ia" value="1">
+        Inclure l'analyse IA (Gemini)
+    </label>
     <button type="submit">Lancer le contrôle de tout le catalogue</button>
 </form>
 
 <table border="1" cellpadding="6">
     <thead>
-        <tr><th>Livre</th><th>Champ</th><th>Problème</th><th>Source</th><th>Valeur actuelle</th><th>Correction</th><th></th></tr>
+        <tr>
+            <th>Livre</th>
+            <th>Champ</th>
+            <th>Problème</th>
+            <th>Source</th>
+            <th>Valeur actuelle</th>
+            <th>Correction</th>
+            <th></th>
+        </tr>
     </thead>
     <tbody>
     {% for p in propositions %}

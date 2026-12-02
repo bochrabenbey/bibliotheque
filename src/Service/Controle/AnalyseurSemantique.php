@@ -58,13 +58,13 @@ TXT;
         $resultat = $this->agent->call(new MessageBag(Message::ofUser($prompt)));
         $texte = $resultat->getContent();
 
-        return $this->parser(is_string($texte) ? $texte : '');
+        return $this->parser(is_string($texte) ? $texte : '', $livre);
     }
 
     /**
      * @return Anomalie[]
      */
-    private function parser(string $texte): array
+    private function parser(string $texte, Livre $livre): array
     {
         $texte = trim(preg_replace('/^```(?:json)?|```$/m', '', $texte));
         $donnees = json_decode($texte, true);
@@ -84,11 +84,26 @@ TXT;
             $anomalies[] = new Anomalie(
                 (string) $d['champ'],
                 (string) $d['motif'],
-                null,
+                $this->valeurActuelle($livre, (string) $d['champ']),
                 is_string($valeur) && $valeur !== '' ? $valeur : null,
             );
         }
 
         return $anomalies;
+    }
+
+    private function valeurActuelle(Livre $livre, string $champ): ?string
+    {
+        return match ($champ) {
+            'titre' => $livre->getTitre(),
+            'resume' => $livre->getResume(),
+            'langue' => $livre->getLangue(),
+            'categorie' => $livre->getCategorie()?->getNom(),
+            'auteurs' => implode(', ', array_map(
+                fn ($a) => $a->getPrenom() . ' ' . $a->getNom(),
+                $livre->getAuteurs()->toArray(),
+            )) ?: null,
+            default => null,
+        };
     }
 }

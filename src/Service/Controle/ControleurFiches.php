@@ -47,19 +47,31 @@ class ControleurFiches
         }
 
         $crees = 0;
+        $champsIa = [];
+
         foreach ($anomalies as [$source, $anomalie]) {
-                        $criteres = [
+            $criteres = [
                 'livre' => $livre,
                 'champ' => $anomalie->champ,
                 'source' => $source,
                 'statut' => 'EN_ATTENTE',
             ];
+            // Pour les règles PHP, le motif est stable ; pour l'IA, il est reformulé à chaque appel
             if ($source === 'REGLE') {
                 $criteres['motif'] = $anomalie->motif;
             }
-            $existe = $this->propositionRepository->findOneBy($criteres);
-            if ($existe) {
+
+            if ($this->propositionRepository->findOneBy($criteres)) {
                 continue;
+            }
+
+            // Une seule proposition IA par champ, même si le modèle en renvoie plusieurs
+            if ($source === 'IA') {
+                $cle = $livre->getId() . '|' . $anomalie->champ;
+                if (isset($champsIa[$cle])) {
+                    continue;
+                }
+                $champsIa[$cle] = true;
             }
 
             $p = new PropositionCorrection();

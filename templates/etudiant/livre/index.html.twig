@@ -4,18 +4,9 @@
 
 {% block body %}
 <h1>Catalogue des livres</h1>
-<p>
-    Connecté : {{ app.user.prenom }} {{ app.user.nom }} |
-    <a href="{{ path('app_etudiant_reservations') }}">Mes réservations</a> |
-    <a href="{{ path('app_logout') }}">Se déconnecter</a>
-</p>
 
-{% for type, messages in app.flashes %}
-    {% for message in messages %}<p><strong>{{ message }}</strong></p>{% endfor %}
-{% endfor %}
-
-<form method="get">
-    <input type="text" name="q" placeholder="Titre" value="{{ app.request.query.get('q') }}">
+<form class="search" method="get">
+    <input type="text" name="q" placeholder="Rechercher par titre" value="{{ app.request.query.get('q') }}">
     <select name="categorie">
         <option value="">Toutes catégories</option>
         {% for c in categories %}
@@ -35,32 +26,32 @@
         {% endfor %}
     </select>
     <button type="submit">Rechercher</button>
-    <a href="{{ path('app_etudiant_livres') }}">Réinitialiser</a>
+    <a class="btn btn-secondary" href="{{ path('app_etudiant_livres') }}">Réinitialiser</a>
 </form>
 
-<table border="1" cellpadding="6">
-    <thead>
-        <tr><th>Titre</th><th>Auteurs</th><th>Catégorie</th><th>Éditeur</th><th></th></tr>
-    </thead>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Titre</th><th>Auteurs</th><th>Catégorie</th><th>Éditeur</th><th></th></tr></thead>
     <tbody>
     {% for livre in livres %}
         <tr>
-            <td>{{ livre.titre }}</td>
+            <td><strong>{{ livre.titre }}</strong></td>
             <td>{% for a in livre.auteurs %}{{ a.prenom }} {{ a.nom }}{{ not loop.last ? ', ' }}{% endfor %}</td>
             <td>{{ livre.categorie.nom ?? '' }}</td>
             <td>{{ livre.editeur.nom ?? '' }}</td>
             <td>
-                <form method="post" action="{{ path('app_etudiant_reserver', {id: livre.id}) }}">
+                <form class="inline" method="post" action="{{ path('app_etudiant_reserver', {id: livre.id}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('reserver' ~ livre.id) }}">
-                    <button type="submit">Réserver</button>
+                    <button class="btn-sm" type="submit">Réserver</button>
                 </form>
             </td>
         </tr>
     {% else %}
-        <tr><td colspan="5">Aucun livre trouvé.</td></tr>
+        <tr><td colspan="5" class="muted">Aucun livre trouvé.</td></tr>
     {% endfor %}
     </tbody>
 </table>
+</div>
 
 {{ knp_pagination_render(livres) }}
 {% endblock %}

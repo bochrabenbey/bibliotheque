@@ -4,19 +4,26 @@
 
 {% block body %}
 <h1>Utilisateurs</h1>
-<p><a href="{{ path('app_agent_dashboard') }}">Retour</a></p>
 
-<table border="1" cellpadding="6">
-    <thead><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Rôles</th></tr></thead>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Rôle</th></tr></thead>
     <tbody>
     {% for u in utilisateurs %}
         <tr>
             <td>{{ u.nom }}</td>
             <td>{{ u.prenom }}</td>
             <td>{{ u.email }}</td>
-            <td>{{ u.roles|join(', ') }}</td>
+            <td>
+                {% if 'ROLE_AGENT' in u.roles %}
+                    <span class="badge badge-warning">Agent</span>
+                {% else %}
+                    <span class="badge badge-info">Étudiant</span>
+                {% endif %}
+            </td>
         </tr>
     {% endfor %}
     </tbody>
 </table>
+</div>
 {% endblock %}

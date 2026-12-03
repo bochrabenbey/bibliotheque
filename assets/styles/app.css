@@ -1,3 +1,191 @@
+/* =========================================================
+   Bibliothèque : feuille de style globale
+   ========================================================= */
+:root {
+    --primary: #2f4b8c;
+    --primary-dark: #1f3366;
+    --primary-light: #e8eefb;
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e9f0;
+    --success: #1e8e5a;
+    --warning: #b7791f;
+    --danger: #c0392b;
+    --info: #2b6cb0;
+    --radius: 10px;
+    --shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+
+* { box-sizing: border-box; }
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* ---------- Barre de navigation ---------- */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    background: var(--primary-dark);
+    padding: .6rem 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.navbar .brand { color: #fff; font-weight: 700; margin-right: 1rem; font-size: 1.1rem; }
+.navbar .links { display: flex; flex-wrap: wrap; gap: .25rem; }
+.navbar a {
+    color: #dbe4ff;
+    text-decoration: none;
+    padding: .35rem .7rem;
+    border-radius: 6px;
+    font-size: .92rem;
+}
+.navbar a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.navbar .logout { margin-left: auto; background: rgba(255, 255, 255, .12); }
+
+/* ---------- Mise en page ---------- */
+main.container { max-width: 1150px; margin: 1.5rem auto; padding: 0 1.5rem 2rem; }
+
+h1 { font-size: 1.8rem; margin: 0 0 1rem; color: var(--primary-dark); }
+h2 { font-size: 1.2rem; margin: 1.8rem 0 .6rem; color: var(--primary-dark); }
+
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+ul { padding-left: 1.2rem; }
+
+.page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.page-header h1 { margin: 0; }
+.muted { color: var(--muted); }
+
+/* ---------- Tableaux ---------- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: .5rem 0 1rem;
+}
+th, td { border: 0; border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; vertical-align: middle; }
+thead th { background: var(--primary); color: #fff; font-weight: 600; font-size: .9rem; }
+tbody tr:hover { background: #f8faff; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+tbody th { background: var(--primary-light); color: var(--primary-dark); width: 35%; }
+.table-wrap { overflow-x: auto; }
+
+/* ---------- Formulaires ---------- */
+input[type=text], input[type=email], input[type=password], input[type=number],
+input[type=date], input[type=datetime-local], select, textarea {
+    padding: .5rem .7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+    color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #9db4f0; border-color: var(--primary); }
+textarea { min-height: 110px; }
+
+/* Formulaires générés (CRUD, inscription) */
+main > form:not([method="get"]):not(.inline) { background: var(--card); padding: 1.2rem 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 640px; }
+main > form:not([method="get"]):not(.inline) label { display: block; margin-top: .9rem; font-weight: 600; }
+main > form:not([method="get"]):not(.inline) input:not([type=checkbox]):not([type=hidden]),
+main > form:not([method="get"]):not(.inline) select,
+main > form:not([method="get"]):not(.inline) textarea { display: block; width: 100%; margin-top: .25rem; }
+main > form:not([method="get"]):not(.inline) button { margin-top: 1.2rem; }
+main > form:not([method="get"]):not(.inline) ul { color: var(--danger); font-size: .9rem; margin: .3rem 0 0; }
+
+/* Barre de recherche */
+form.search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; background: var(--card); padding: .8rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1rem; }
+form.search input[type=text] { flex: 1 1 180px; }
+
+/* Formulaires en ligne dans les tableaux */
+form.inline { display: flex; gap: .4rem; align-items: center; margin: 0; background: none; padding: 0; box-shadow: none; }
+form.inline input[type=text] { min-width: 140px; }
+
+/* ---------- Boutons ---------- */
+button, input[type=submit], .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: .5rem .95rem;
+    font: inherit;
+    font-size: .95rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:hover, input[type=submit]:hover, .btn:hover { background: var(--primary-dark); color: #fff; }
+.btn-secondary { background: #e2e8f0; color: var(--text); }
+.btn-secondary:hover { background: #cbd5e1; color: var(--text); }
+.btn-success { background: var(--success); }
+.btn-success:hover { background: #166f46; }
+.btn-danger, form[onsubmit] button { background: var(--danger); }
+.btn-danger:hover, form[onsubmit] button:hover { background: #962d22; }
+.btn-sm { padding: .3rem .6rem; font-size: .85rem; }
+
+/* ---------- Pastilles de statut ---------- */
+.badge { display: inline-block; padding: .15rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
+.badge-success { background: #d7f3e6; color: #11633d; }
+.badge-warning { background: #fdf0d0; color: #8a5a0a; }
+.badge-danger { background: #fbdcd8; color: #8c2217; }
+.badge-info { background: #dbe9fb; color: #1d4e89; }
+.badge-neutral { background: #e5e7eb; color: #374151; }
+
+/* ---------- Messages flash ---------- */
+.flash { padding: .75rem 1rem; border-radius: 8px; margin-bottom: .8rem; border-left: 5px solid; }
+.flash-success { background: #e3f6ec; border-color: var(--success); color: #14573a; }
+.flash-danger { background: #fde8e5; border-color: var(--danger); color: #7a2018; }
+.flash-warning { background: #fdf3da; border-color: var(--warning); color: #7a5410; }
+
+/* ---------- Cartes du tableau de bord ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    background: var(--card);
+    border-radius: var(--radius);
+    border-left: 5px solid var(--primary);
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--text);
+}
+a.card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, .15); transform: translateY(-1px); color: var(--text); }
+.card-value { font-size: 2rem; font-weight: 700; color: var(--primary-dark); line-height: 1; }
+.card-label { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Pages de connexion / inscription ---------- */
+.auth-card { max-width: 420px; margin: 3rem auto; background: var(--card); padding: 2rem; border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); }
+.auth-card h1 { text-align: center; }
+.auth-card label { display: block; margin-top: .9rem; font-weight: 600; }
+.auth-card input:not([type=checkbox]):not([type=hidden]) { display: block; width: 100%; margin-top: .25rem; }
+.auth-card button { width: 100%; margin-top: 1.4rem; padding: .7rem; }
+.auth-card .alt { text-align: center; margin-top: 1rem; font-size: .92rem; }
+.auth-card ul { color: var(--danger); font-size: .9rem; }
+
+/* ---------- Pagination KnpPaginator ---------- */
+.navigation { margin: 1rem 0; text-align: center; }
+.navigation a, .navigation .current { display: inline-block; padding: .3rem .7rem; margin: 0 .1rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; text-decoration: none; }
+.navigation .current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 700px) {
+    .navbar .logout { margin-left: 0; }
+    main.container { padding: 0 .8rem 2rem; }
+    th, td { padding: .5rem .6rem; }
 }

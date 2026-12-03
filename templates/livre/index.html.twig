@@ -1,64 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catalogue{% endblock %}
+{% block title %}Livres{% endblock %}
 
 {% block body %}
-<h1>Catalogue des livres</h1>
-<p>
-    <a href="{{ path('app_etudiant_reservations') }}">Mes réservations</a> |
-    <a href="{{ path('app_logout') }}">Se déconnecter</a>
-</p>
+<div class="page-header">
+    <h1>Livres</h1>
+    <a class="btn" href="{{ path('app_livre_new') }}">+ Ajouter un livre</a>
+</div>
 
-{% for type, messages in app.flashes %}
-    {% for message in messages %}<p class="flash-{{ type }}">{{ message }}</p>{% endfor %}
-{% endfor %}
-
-<form method="get">
-    <input type="text" name="q" placeholder="Titre" value="{{ app.request.query.get('q') }}">
-    <select name="categorie">
-        <option value="">Toutes catégories</option>
-        {% for c in categories %}
-            <option value="{{ c.id }}" {{ app.request.query.get('categorie') == c.id ? 'selected' }}>{{ c.nom }}</option>
-        {% endfor %}
-    </select>
-    <select name="auteur">
-        <option value="">Tous auteurs</option>
-        {% for a in auteurs %}
-            <option value="{{ a.id }}" {{ app.request.query.get('auteur') == a.id ? 'selected' }}>{{ a.prenom }} {{ a.nom }}</option>
-        {% endfor %}
-    </select>
-    <select name="editeur">
-        <option value="">Tous éditeurs</option>
-        {% for e in editeurs %}
-            <option value="{{ e.id }}" {{ app.request.query.get('editeur') == e.id ? 'selected' }}>{{ e.nom }}</option>
-        {% endfor %}
-    </select>
-    <button type="submit">Rechercher</button>
-</form>
-
-<table border="1" cellpadding="6">
+<div class="table-wrap">
+<table>
     <thead>
-        <tr><th>Titre</th><th>Auteurs</th><th>Catégorie</th><th>Éditeur</th><th></th></tr>
+        <tr><th>Id</th><th>Titre</th><th>ISBN</th><th>Année</th><th>Pages</th><th>Langue</th><th>Ex.</th><th>Catégorie</th><th>Éditeur</th><th></th></tr>
     </thead>
     <tbody>
     {% for livre in livres %}
         <tr>
+            <td>{{ livre.id }}</td>
             <td>{{ livre.titre }}</td>
-            <td>{% for a in livre.auteurs %}{{ a.prenom }} {{ a.nom }}{{ not loop.last ? ', ' }}{% endfor %}</td>
+            <td>{{ livre.isbn }}</td>
+            <td>{{ livre.anneePublication }}</td>
+            <td>{{ livre.nbPages }}</td>
+            <td>{{ livre.langue }}</td>
+            <td>{{ livre.nbExemplaires }}</td>
             <td>{{ livre.categorie.nom ?? '' }}</td>
             <td>{{ livre.editeur.nom ?? '' }}</td>
             <td>
-                <form method="post" action="{{ path('app_etudiant_reserver', {id: livre.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('reserver' ~ livre.id) }}">
-                    <button type="submit">Réserver</button>
-                </form>
+                <a class="btn btn-secondary btn-sm" href="{{ path('app_livre_show', {id: livre.id}) }}">Voir</a>
+                <a class="btn btn-sm" href="{{ path('app_livre_edit', {id: livre.id}) }}">Modifier</a>
             </td>
         </tr>
     {% else %}
-        <tr><td colspan="5">Aucun livre trouvé.</td></tr>
+        <tr><td colspan="10" class="muted">Aucun livre.</td></tr>
     {% endfor %}
     </tbody>
 </table>
-
-{{ knp_pagination_render(livres) }}
+</div>
 {% endblock %}

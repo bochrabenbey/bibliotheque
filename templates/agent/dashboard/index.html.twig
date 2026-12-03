@@ -4,35 +4,33 @@
 
 {% block body %}
 <h1>Espace Agent Bibliothèque</h1>
-<p>Bienvenue {{ app.user.prenom }} {{ app.user.nom }}.</p>
+<p class="muted">Bienvenue {{ app.user.prenom }} {{ app.user.nom }}.</p>
 
 <h2>Vue d'ensemble</h2>
-<table border="1" cellpadding="6">
-    <tr><th>Livres au catalogue</th><td>{{ nbLivres }}</td></tr>
-    <tr><th>Réservations actives</th><td>{{ nbReservationsActives }}</td></tr>
-    <tr><th>Livres non retournés</th><td>{{ nbNonRetournes }}</td></tr>
-</table>
+<div class="cards">
+    <a class="card" href="{{ path('app_livre_index') }}">
+        <span class="card-value">{{ nbLivres }}</span>
+        <span class="card-label">Livres au catalogue</span>
+    </a>
+    <a class="card" href="{{ path('app_agent_reservations') }}">
+        <span class="card-value">{{ nbReservationsActives }}</span>
+        <span class="card-label">Réservations actives</span>
+    </a>
+    <a class="card" href="{{ path('app_agent_non_retournes') }}">
+        <span class="card-value">{{ nbNonRetournes }}</span>
+        <span class="card-label">Livres non retournés</span>
+    </a>
+</div>
 
 <h2>Contrôle des fiches (agent IA)</h2>
-<table border="1" cellpadding="6">
-    <tr><th>Propositions en attente</th><td>{{ statuts.EN_ATTENTE }}</td></tr>
-    <tr><th>Validées</th><td>{{ statuts.VALIDEE }}</td></tr>
-    <tr><th>Rejetées</th><td>{{ statuts.REJETEE }}</td></tr>
-    <tr><th>Détectées par les règles</th><td>{{ sources.REGLE }}</td></tr>
-    <tr><th>Détectées par l'IA</th><td>{{ sources.IA }}</td></tr>
-</table>
-
-<h2>Menu</h2>
-<ul>
-    <li><a href="{{ path('app_categorie_index') }}">Catégories</a></li>
-    <li><a href="{{ path('app_editeur_index') }}">Éditeurs</a></li>
-    <li><a href="{{ path('app_auteur_index') }}">Auteurs</a></li>
-    <li><a href="{{ path('app_livre_index') }}">Livres</a></li>
-    <li><a href="{{ path('app_agent_reservations') }}">Réservations actives (enregistrer un emprunt)</a></li>
-    <li><a href="{{ path('app_agent_emprunts') }}">Emprunts et retours</a></li>
-    <li><a href="{{ path('app_agent_non_retournes') }}">Livres non retournés</a></li>
-    <li><a href="{{ path('app_agent_utilisateurs') }}">Utilisateurs</a></li>
-    <li><a href="{{ path('app_agent_controle') }}">Contrôle des fiches (agent IA)</a></li>
-</ul>
-<p><a href="{{ path('app_logout') }}">Se déconnecter</a></p>
+<div class="cards">
+    <a class="card" href="{{ path('app_agent_controle') }}">
+        <span class="card-value">{{ statuts.EN_ATTENTE }}</span>
+        <span class="card-label">Propositions en attente</span>
+    </a>
+    <div class="card"><span class="card-value">{{ statuts.VALIDEE }}</span><span class="card-label">Validées</span></div>
+    <div class="card"><span class="card-value">{{ statuts.REJETEE }}</span><span class="card-label">Rejetées</span></div>
+    <div class="card"><span class="card-value">{{ sources.REGLE }}</span><span class="card-label">Détectées par les règles</span></div>
+    <div class="card"><span class="card-value">{{ sources.IA }}</span><span class="card-label">Détectées par l'IA</span></div>
+</div>
 {% endblock %}

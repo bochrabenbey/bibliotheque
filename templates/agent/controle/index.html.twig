@@ -4,13 +4,8 @@
 
 {% block body %}
 <h1>Contrôle des fiches de livres</h1>
-<p><a href="{{ path('app_agent_dashboard') }}">Retour</a></p>
 
-{% for type, messages in app.flashes %}
-    {% for message in messages %}<p>{{ message }}</p>{% endfor %}
-{% endfor %}
-
-<form method="post" action="{{ path('app_agent_controle_lancer') }}">
+<form class="search" method="post" action="{{ path('app_agent_controle_lancer') }}">
     <input type="hidden" name="_token" value="{{ csrf_token('controle_lancer') }}">
     <label>
         <input type="checkbox" name="avec_ia" value="1">
@@ -19,43 +14,43 @@
     <button type="submit">Lancer le contrôle de tout le catalogue</button>
 </form>
 
-<table border="1" cellpadding="6">
+<div class="table-wrap">
+<table>
     <thead>
-        <tr>
-            <th>Livre</th>
-            <th>Champ</th>
-            <th>Problème</th>
-            <th>Source</th>
-            <th>Valeur actuelle</th>
-            <th>Correction</th>
-            <th></th>
-        </tr>
+        <tr><th>Livre</th><th>Champ</th><th>Problème</th><th>Source</th><th>Valeur actuelle</th><th>Correction</th><th></th></tr>
     </thead>
     <tbody>
     {% for p in propositions %}
         <tr>
             <td><a href="{{ path('app_livre_edit', {id: p.livre.id}) }}">{{ p.livre.titre }}</a></td>
-            <td>{{ p.champ }}</td>
+            <td><code>{{ p.champ }}</code></td>
             <td>{{ p.motif }}</td>
-            <td>{{ p.source }}</td>
+            <td>
+                {% if p.source == 'IA' %}
+                    <span class="badge badge-info">IA</span>
+                {% else %}
+                    <span class="badge badge-neutral">Règle</span>
+                {% endif %}
+            </td>
             <td>{{ p.ancienneValeur }}</td>
             <td>
-                <form method="post" action="{{ path('app_agent_controle_valider', {id: p.id}) }}">
+                <form class="inline" method="post" action="{{ path('app_agent_controle_valider', {id: p.id}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('valider' ~ p.id) }}">
                     <input type="text" name="valeur" value="{{ p.valeurProposee }}" placeholder="Nouvelle valeur">
-                    <button type="submit">Valider</button>
+                    <button class="btn-success btn-sm" type="submit">Valider</button>
                 </form>
             </td>
             <td>
-                <form method="post" action="{{ path('app_agent_controle_rejeter', {id: p.id}) }}">
+                <form class="inline" method="post" action="{{ path('app_agent_controle_rejeter', {id: p.id}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('rejeter' ~ p.id) }}">
-                    <button type="submit">Rejeter</button>
+                    <button class="btn-danger btn-sm" type="submit">Rejeter</button>
                 </form>
             </td>
         </tr>
     {% else %}
-        <tr><td colspan="7">Aucune proposition en attente.</td></tr>
+        <tr><td colspan="7" class="muted">Aucune proposition en attente.</td></tr>
     {% endfor %}
     </tbody>
 </table>
+</div>
 {% endblock %}
